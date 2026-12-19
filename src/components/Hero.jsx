@@ -1,51 +1,106 @@
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
+import { PORTFOLIO } from "../data/portfolio";
+
 export default function Hero() {
+  const { identity } = PORTFOLIO;
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(identity.email);
+      setCopied(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${identity.email}`;
+    }
+  }
+
   return (
-    <section id="home" className="min-h-[calc(100vh-4rem)] flex items-center relative section-shell !pt-16 sm:!pt-20">
-      <div className="noise" />
+    <section id="top" className="pb-14 pt-12 sm:pb-16 sm:pt-16">
+      <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[11px] text-muted">
+        <span
+          className="h-1.5 w-1.5 rounded-full"
+          style={{ backgroundColor: "var(--accent)" }}
+          aria-hidden="true"
+        />
+        <span>{identity.status}</span>
+      </div>
 
-      <div className="w-full">
-        <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-cyan-400/90">
-          Computer Science Sophomore · IIITDM Jabalpur
-        </p>
+      <h1 className="mt-5 text-[28px] font-semibold leading-[1.15] tracking-heading text-ink sm:text-[34px]">
+        {identity.name}
+      </h1>
 
-        <h1 className="mt-6 sm:mt-7 text-[clamp(2.4rem,10vw,6.2rem)] font-extrabold leading-[0.95] tracking-tight">
-          Guttula<br />Charan Sai
-        </h1>
+      <p className="mt-1.5 font-mono text-[13px] text-muted tabular-nums">
+        {identity.affiliation}
+      </p>
 
-        <p className="mt-7 text-lg sm:text-xl md:text-2xl text-zinc-300 max-w-3xl leading-relaxed">
-          Student developer focused on backend systems, scalable web applications,
-          and open-source engineering in neuroinformatics.
-        </p>
+      <p className="mt-5 max-w-[65ch] text-[15px] leading-[1.65] text-ink">
+        {identity.positioning}
+      </p>
+      <p className="mt-2.5 max-w-[65ch] text-[15px] leading-[1.65] text-muted">
+        {identity.subPositioning}
+      </p>
 
-        <p className="mt-4 text-zinc-400 max-w-2xl leading-relaxed">
-          I build practical products while growing strong fundamentals in computer science,
-          systems design, and maintainable software architecture.
-        </p>
+      <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <a
+          href={identity.links.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-ink px-3.5 py-1.5 text-[13px] font-medium text-canvas transition-opacity hover:opacity-90"
+        >
+          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Resume</span>
+        </a>
 
-        <div className="mt-10 sm:mt-12 flex gap-3 sm:gap-4 md:gap-6 flex-wrap">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary w-full sm:w-auto"
-          >
-            View Resume
-          </a>
+        <a
+          href={identity.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink accent-link"
+        >
+          <span>GitHub</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        </a>
 
-          <a
-            href="https://github.com/BitForge95"
-            className="btn-outline !normal-case !tracking-normal w-full sm:w-auto sm:!px-8 sm:!py-4 sm:!text-lg"
-          >
-            GitHub
-          </a>
+        <a
+          href={identity.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink accent-link"
+        >
+          <span>LinkedIn</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        </a>
 
-          <a
-            href="https://www.linkedin.com/in/charansai-guttula-764547324/"
-            className="btn-outline !normal-case !tracking-normal w-full sm:w-auto sm:!px-8 sm:!py-4 sm:!text-lg"
-          >
-            LinkedIn
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink accent-link"
+        >
+          {copied ? (
+            <Check
+              className="h-3.5 w-3.5"
+              style={{ color: "var(--accent)" }}
+              aria-hidden="true"
+            />
+          ) : (
+            <Copy className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+          )}
+          <span>{copied ? "Copied" : "Copy Email"}</span>
+        </button>
+
+        <span className="sr-only" aria-live="polite">
+          {copied ? `Copied ${identity.email} to clipboard` : ""}
+        </span>
       </div>
     </section>
   );
