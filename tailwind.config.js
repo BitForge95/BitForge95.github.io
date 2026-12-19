@@ -5,16 +5,23 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        serif: [
+          '"Source Serif 4"',
+          "Georgia",
+          "Cambria",
+          '"Times New Roman"',
+          "serif",
+        ],
         sans: [
-          "Geist",
+          '"Source Sans 3"',
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
-          "Segoe UI",
+          '"Segoe UI"',
           "sans-serif",
         ],
         mono: [
-          "Geist Mono",
+          '"IBM Plex Mono"',
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
@@ -24,15 +31,12 @@ module.exports = {
         ],
       },
       colors: {
-        canvas: "var(--bg-canvas)",
-        surface: "var(--bg-surface)",
+        ground: "var(--bg-ground)",
+        artifact: "var(--bg-artifact)",
         ink: "var(--ink-primary)",
         muted: "var(--ink-secondary)",
-        hairline: "var(--border-hairline)",
+        rule: "var(--rule)",
         accent: "var(--accent)",
-      },
-      letterSpacing: {
-        heading: "-0.03em",
       },
     },
   },

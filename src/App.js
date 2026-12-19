@@ -1,14 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { MotionConfig } from "framer-motion";
 import { getFlagshipBySlug } from "./data/portfolio";
 import TopBar from "./components/TopBar";
 import Hero from "./components/Hero";
 import SelectedSystems from "./components/SelectedSystems";
 import EngineeringIndex from "./components/EngineeringIndex";
 import BackgroundLedger from "./components/BackgroundLedger";
-import TechnicalStack from "./components/TechnicalStack";
 import CaseStudyView from "./components/CaseStudyView";
-import CommandPalette from "./components/CommandPalette";
 import Footer from "./components/Footer";
 
 function parseWorkSlugFromHash(hash) {
@@ -25,7 +22,7 @@ function getInitialTheme() {
       ? "dark"
       : "light";
   }
-  return "dark";
+  return "light";
 }
 
 function applyTheme(nextTheme) {
@@ -35,12 +32,12 @@ function applyTheme(nextTheme) {
   root.style.colorScheme = isDark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", isDark ? "#0A0A0B" : "#FAFAFA");
+    meta.setAttribute("content", isDark ? "#111113" : "#FDFDFB");
   }
   try {
     localStorage.setItem("theme", nextTheme);
   } catch {
-    // Ignore storage quota / privacy mode errors
+    // Ignore storage errors
   }
 }
 
@@ -51,7 +48,6 @@ export default function App() {
       ? parseWorkSlugFromHash(window.location.hash)
       : null
   );
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const savedScrollYRef = useRef(0);
 
   const toggleTheme = useCallback(() => {
@@ -62,7 +58,6 @@ export default function App() {
     });
   }, []);
 
-  // Keep in sync with OS theme only if user hasn't set an explicit preference.
   useEffect(() => {
     const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
     if (!mq) return undefined;
@@ -77,6 +72,10 @@ export default function App() {
       const root = document.documentElement;
       root.classList.toggle("dark", e.matches);
       root.style.colorScheme = next;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", e.matches ? "#111113" : "#FDFDFB");
+      }
       setTheme(next);
     }
 
@@ -84,7 +83,6 @@ export default function App() {
     return () => mq.removeEventListener("change", handleSystemChange);
   }, []);
 
-  // Hash-synced routing for #/work/<slug> with Back/Forward support.
   useEffect(() => {
     function handleHashChange() {
       const slug = parseWorkSlugFromHash(window.location.hash);
@@ -96,19 +94,6 @@ export default function App() {
 
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
-
-  // Global Cmd+K / Ctrl+K shortcut.
-  useEffect(() => {
-    function handleGlobalKeyDown(e) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    }
-
-    window.addEventListener("keydown", handleGlobalKeyDown);
-    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, []);
 
   const openCaseStudy = useCallback((slug) => {
@@ -131,89 +116,56 @@ export default function App() {
       window.history.pushState(
         null,
         "",
-        `${window.location.pathname}${window.location.search}#work`
+        `${window.location.pathname}${window.location.search}#systems`
       );
     }
     setActiveSlug(null);
     requestAnimationFrame(() => {
-      const workEl = document.getElementById("work");
       if (savedScrollYRef.current > 0) {
         window.scrollTo({ top: savedScrollYRef.current, behavior: "auto" });
-      } else if (workEl) {
-        workEl.scrollIntoView({ behavior: "auto" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
     });
   }, []);
 
   const navigateToSection = useCallback((sectionId) => {
-    const wasInCaseStudy = Boolean(parseWorkSlugFromHash(window.location.hash));
-    if (wasInCaseStudy) {
-      window.history.pushState(
-        null,
-        "",
-        `${window.location.pathname}${window.location.search}#${sectionId}`
-      );
-      setActiveSlug(null);
-      requestAnimationFrame(() => {
-        if (sectionId === "top") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          document.getElementById(sectionId)?.scrollIntoView({
-            behavior: "smooth",
-          });
-        }
-      });
-      return;
-    }
-
     if (sectionId === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto" });
   }, []);
 
   const activeProject = activeSlug ? getFlagshipBySlug(activeSlug) : null;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-canvas text-ink">
-        <TopBar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenCommandPalette={() => setPaletteOpen(true)}
-          onNavigateSection={navigateToSection}
-          activeSlug={activeSlug}
-        />
-
-        <main className="mx-auto max-w-[820px] px-4 sm:px-6">
-          {activeProject ? (
+    <div className="min-h-screen bg-ground text-ink">
+      {activeProject ? (
+        <div className="mx-auto max-w-[960px] px-5 pt-12 sm:px-6 sm:pt-20">
+          <main>
             <CaseStudyView
               project={activeProject}
               onBack={closeCaseStudy}
               onOpenCaseStudy={openCaseStudy}
             />
-          ) : (
-            <>
-              <Hero />
-              <SelectedSystems onOpenCaseStudy={openCaseStudy} />
-              <EngineeringIndex onOpenCaseStudy={openCaseStudy} />
-              <BackgroundLedger />
-              <TechnicalStack />
-            </>
-          )}
-          <Footer onOpenCommandPalette={() => setPaletteOpen(true)} />
-        </main>
-
-        <CommandPalette
-          isOpen={paletteOpen}
-          onClose={() => setPaletteOpen(false)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onNavigateSection={navigateToSection}
-          onOpenCaseStudy={openCaseStudy}
-        />
-      </div>
-    </MotionConfig>
+          </main>
+          <div className="max-w-[62ch]">
+            <Footer theme={theme} onToggleTheme={toggleTheme} />
+          </div>
+        </div>
+      ) : (
+        <div className="mx-auto max-w-[640px] px-5 pt-12 sm:px-6 sm:pt-20">
+          <TopBar onNavigateSection={navigateToSection} />
+          <main>
+            <Hero />
+            <SelectedSystems onOpenCaseStudy={openCaseStudy} />
+            <EngineeringIndex />
+            <BackgroundLedger />
+          </main>
+          <Footer theme={theme} onToggleTheme={toggleTheme} />
+        </div>
+      )}
+    </div>
   );
 }

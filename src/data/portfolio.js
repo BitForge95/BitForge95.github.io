@@ -1,476 +1,433 @@
 // Single verified data source for Charan Sai Guttula's portfolio.
-// Every date, URL, metric, coursework item, and hardware/software component here
-// is strictly locked to verified repo artifacts, profile_facts.json, public/resume.pdf,
-// or explicit user specifications.
+// Every date, URL, metric, coursework item, and technical detail is locked to
+// public/resume.pdf, profile_facts.json, and verified public GitHub repositories.
 //
-// TODO items for missing optional/pending external URLs:
-// - TODO: Add standalone GitHub repo URL for `resume-studio` if extracted out of `Multi-agent-Job-applying-Agent-`.
-// - TODO: Add public repository or IPR filing reference URL for `smart-crop-protection` once disclosed.
-// - TODO: Add public GitHub repository URLs for `ascon-aead128`, `medicinal-plant-classification`, and `fusion-6-dept` when public.
+// Remaining TODOs for unlinked entries in Other Work:
+// - TODO: Add public GitHub repository URLs for `NIST SP 800-232 Ascon-AEAD128`
+//   and `Indian Medicinal Plant Classification` when published.
 
 export const PORTFOLIO = {
   identity: {
     name: "Charan Sai Guttula",
-    shortName: "Charan Sai",
-    monogram: "CSG",
-    affiliation: "B.Tech CSE, IIITDM Jabalpur · Class of 2028",
-    status: "Open to 2027 SWE / Systems / AI Internships",
-    positioning:
-      "Systems and AI engineer building serverless backends, local-first developer tooling, and low-level security & data pipelines.",
-    subPositioning:
-      "Open-source core contributor in the INCF & Neurobagel ecosystems. Focused on clear failure boundaries, deterministic verification, and measurable runtime behavior.",
+    location: "Jabalpur",
     email: "guttulacharansai@gmail.com",
     links: {
       resume: `${process.env.PUBLIC_URL || ""}/resume.pdf`,
       github: "https://github.com/BitForge95",
       linkedin: "https://www.linkedin.com/in/charansai-guttula-764547324/",
-      // Optional social links (e.g. X/Twitter) omitted until verified.
     },
+    introParagraphs: [
+      "I am a B.Tech Computer Science & Engineering student at IIITDM Jabalpur (Class of 2028) building backend systems, security tooling, and high-throughput data pipelines. I am seeking Summer 2027 SWE, Systems, or AI engineering internships.",
+      "I also contribute upstream across the INCF and Neurobagel open-source ecosystems, primarily on BIDS dataset validation, Python test isolation, and reproducible data workflows.",
+    ],
   },
 
   flagshipProjects: [
     {
-      index: "01",
-      slug: "sledge",
-      title: "Sledge",
-      subtitle: "Serverless Gift-Exchange Engine & Repair Solver",
-      period: "2026",
+      slug: "neuroalign",
+      title: "NeuroAlign",
+      marker: "Feb 2026 · PyPI: neuro-align",
       summary:
-        "Serverless exchange application enforcing room seat capacity, mutual exclusions, postcard acknowledgements, and isolated publisher settlement.",
-      stack: ["TypeScript", "Python 3.14", "AWS SAM", "DynamoDB", "KMS / SSM"],
-      outcome:
-        "Verified via DynamoDB Local parity checks, signed multi-role HTTP/browser tests, and automated axe + layout overflow suites.",
-      links: {
-        github: "https://github.com/LightCreator1007/Sledge",
-        live: null,
-      },
+        "Out-of-core zero-copy Python/C++ pipeline aligning 50GB+ 30kHz Neuropixels, 60 FPS video, and BIDS fMRI into PyTorch-ready HDF5 within ~50MB RAM.",
       caseStudy: {
-        role: "Systems & Serverless Architecture",
-        environment: "AWS SAM (ap-south-1) · DynamoDB · Lambda · KMS · SSM",
-        problem:
-          "Group gift exchanges break when a participant withdraws after names are drawn: naive redraws invalidate earlier reservations and risk duplicate purchases, while naive data models expose private pairings or allow stale client writes to corrupt room state.",
-        diagramId: "sledge",
-        decisions: [
+        date: "February 2026",
+        scope: "Out-of-Core Data Pipeline & Memory-Mapped Synchronization",
+        repoUrl: "https://github.com/BitForge95/High-Performance-Neuro-Data-Pipeline",
+        repoLabel: "github.com/BitForge95/High-Performance-Neuro-Data-Pipeline",
+        repoNote: null,
+        figure: null,
+        problem: [
           {
-            title: "Scoped ap-south-1 IAM, KMS, and SSM Boundaries",
-            body: "Enforced SeparateExecutionRoles in SAM so the API Lambda, maintenance cleanup Lambda, and settlement publisher run under distinct least-privilege roles. kms:Decrypt is bound by kms:ViaService (ssm.ap-south-1.amazonaws.com) and kms:EncryptionContext:PARAMETER_ARN to read only the invite MAC SecureString, while Lambda entrypoints reject local endpoint overrides at runtime.",
+            text: "Loading 50GB+ 30kHz Neuropixels recordings alongside 60 FPS behavioral video and sparse BIDS fMRI volumes via standard in-memory array loaders (such as numpy.fromfile or np.load) exhausts host memory and crashes 16GB workstations with MemoryError.",
+            sidenote: {
+              n: 1,
+              text: "Stack: Python 3.9+, C++ memory-mapped extensions, numpy.memmap, nibabel proxy objects, HDF5, and PyTorch. Published on PyPI as neuro-align.",
+            },
           },
           {
-            title: "Single-Table DynamoDB + Sparse DueIndex Fencing",
-            body: "Stored rooms, seats, assignments, and settlement records in a single DynamoDB table (PK/SK) with a KEYS_ONLY sparse DueIndex for pending jobs. Handlers re-read authoritative base items before mutating state so index projections never act as an authorization source.",
+            text: "Researchers also face severe clock-rate mismatch when aligning 30,000 Hz neural probes with 60 FPS video frames and multi-second BIDS Repetition Time (TR) scans without duplicating intermediate arrays on disk.",
+            sidenote: {
+              n: 2,
+              text: "Parses BIDS JSON sidecars automatically for Repetition Times (TR) and sparse acquisition paradigms.",
+            },
+          },
+        ],
+        artifact: {
+          title: "Primary Artifact — Out-of-Core Alignment Benchmark (README.md)",
+          caption:
+            "Measured on standard consumer hardware (16GB RAM, NVMe SSD) comparing standard in-memory loading against NeuroAlign memory-mapped alignment.",
+          type: "table",
+          columns: ["Method", "Dataset Size", "RAM Consumed", "Time to Slice & Align", "Status"],
+          rows: [
+            [
+              "Standard np.load()",
+              "50 GB",
+              "> 50 GB",
+              "N/A",
+              "OOM Crash",
+            ],
+            [
+              "NeuroAlign (mmap)",
+              "50 GB",
+              "~50 MB",
+              "< 200 ms",
+              "Success",
+            ],
+          ],
+        },
+        tradeoffs: [
+          {
+            title: "OS-level memory mapping (numpy.memmap & nibabel proxies) over eager batch reading",
+            body: "Mapping binary .dat recordings and NIfTI proxy objects keeps OS page caches lazy so only sliced temporal windows touch physical RAM. The trade-off is careful stride and thread-safety discipline in the PyTorch Dataset loader, which cuts multimodal preprocessing latency by 30% compared to unmapped pipelines.",
+            sidenote: {
+              n: 3,
+              text: "Includes a thread-safe .npy and PyTorch Dataset loader exporting directly to synchronized .h5 files.",
+            },
           },
           {
-            title: "Minimal-Disruption Repair & Local Parity Harness",
-            body: "Built a deterministic solver that repairs withdrawals by reassigning the fewest surviving givers while preserving protected reservations and placing rooms on hold below four seats. DynamoDB Local and SAM local replays reproduce cloud ConditionalCheckFailed fences without live AWS writes.",
-          },
-          {
-            title: "Multi-Role E2E, Accessibility, and Overflow Checks",
-            body: "Automated Playwright multi-role journeys (Host and Guest sessions), signed HTTP C12 regressions, and axe-core / vitest-axe + responsive layout overflow verification across release builds.",
+            title: "Pre-sync dynamic string filtering over post-alignment HDF5 pruning",
+            body: "Using object composition to evaluate conditional filter expressions (e.g., signal thresholds) directly against out-of-core arrays drops irrelevant slices prior to synchronization rather than materializing and trimming a dense HDF5 output.",
+            sidenote: null,
           },
         ],
         verification: [
-          "Signed HTTP C12 regression and 10-member withdrawal replay preserve 7 of 9 surviving assignments, keep both protected gifts intact, reject stale reservations with HTTP 409, and verify 4-to-3 hold behavior.",
-          "SAM local + DynamoDB Local replay demonstrates ConditionalCheckFailed rejection on competing reservations and isolated publisher settlement (with two separately recorded Solana Devnet memo proofs; no hosted endpoint is claimed in the release build).",
+          "Published and packaged on PyPI (neuro-align) and tested against 50GB+ multimodal Neuropixels, 60 FPS video, and BIDS fMRI workloads on 16GB RAM hardware.",
+          "Demonstrated ~50MB peak RAM footprint and <200ms slice-and-align turnaround on 50GB datasets, plus a 30% preprocessing latency reduction in the PyTorch Dataset loader.",
         ],
+        nextChange:
+          "Add asynchronous HDF5 chunk-prefetching behind the PyTorch DataLoader workers so random-access training epochs over compressed .h5 shards saturate NVMe queue depth without stalling GPU steps.",
       },
     },
     {
-      index: "02",
-      slug: "job-agent",
-      title: "Job Agent",
-      subtitle: "Local-First Internship Discovery & Apply Copilot",
-      period: "2026",
+      slug: "aegis-ast",
+      title: "Aegis-AST",
+      marker: "2026 · 3rd Place HackByte 4.0",
       summary:
-        "Asynchronous ATS/VC board discovery, multi-provider LLM eligibility scoring, and human-in-the-loop application copilot.",
-      stack: ["Python", "asyncio", "curl_cffi", "SQLite", "Gemini / Groq / Ollama"],
-      outcome:
-        "Separates transient timeouts from permanent 404 board closures with two-phase scheduling, two-speed Greenhouse hydration, and profile_facts.json locking.",
-      links: {
-        github: "https://github.com/BitForge95/Multi-agent-Job-applying-Agent-",
-        live: null,
-      },
+        "Zero-trust npm supply-chain security CLI that quarantines tarballs in /tmp, detects phantom dependencies via Babel AST, and keeps clean-package overhead under 2s.",
       caseStudy: {
-        role: "Backend & Agent Systems",
-        environment: "Python · asyncio · httpx · curl_cffi · SQLite · FastAPI",
-        problem:
-          "Aggregator scrapers stall behind bot walls and stale links, while flat concurrent polling triggers Workday WAF 429 bursts and misclassifies transient network timeouts as dead job boards. Downstream LLM scoring also risks fabricating candidate qualifications if prompts are unconstrained.",
-        diagramId: "job-agent",
-        decisions: [
+        date: "2026",
+        scope: "Static AST Analysis & Supply-Chain Security CLI",
+        repoUrl: "https://github.com/BitForge95/Aegis",
+        repoLabel: "github.com/BitForge95/Aegis",
+        repoNote: null,
+        figure: null,
+        problem: [
           {
-            title: "Two-Phase Discovery Scheduler",
-            body: "Splits ingestion into fast startup/VC feeds (Consider, Getro, YC, SmartRecruiters) and rate-sensitive Workday GCC tenants with bounded wall-clock caps so slow tenants cancel cleanly without blocking already-fetched matches.",
+            text: "Standard npm installs execute arbitrary preinstall and postinstall lifecycle hooks before auditing whether declared dependencies are ever referenced in source code. Supply-chain compromises frequently inject unimported phantom packages solely to run malicious install scripts.",
+            sidenote: {
+              n: 1,
+              text: "Stack: TypeScript, Node.js, Babel AST parser, Shannon Entropy scanner, MongoDB Atlas, and conditional Groq AI. Published on npm as aegis-ast.",
+            },
           },
           {
-            title: "TLS Impersonation & Per-Shard Pacing",
-            body: "Uses curl_cffi alongside httpx with per-shard round-robin interleaving and circuit breakers that trip a single shard after consecutive HTTP 429 responses while leaving healthy shards active.",
+            text: "Blocking developers on slow remote cloud scans leads to tool abandonment, so static verification must isolate tarballs safely and pass clean packages with minimal terminal latency.",
+            sidenote: {
+              n: 2,
+              text: "CLI commands: ags scan <pkg> (audit without install), ags install <pkg> (gate before install), and ags history <pkg>.",
+            },
+          },
+        ],
+        artifact: {
+          title: "Primary Artifact — Multi-Layer Supply-Chain Threat Matrix (src/scanner)",
+          caption:
+            "Static and heuristic detection stages executed inside isolated /tmp tarball sandboxes prior to package installation.",
+          type: "table",
+          columns: ["Detection Layer", "Mechanism", "Target Threat"],
+          rows: [
+            [
+              "Tarball Quarantine",
+              "Isolated /tmp extraction prior to npm lifecycle hooks",
+              "Prevents arbitrary preinstall / postinstall execution during audit",
+            ],
+            [
+              "Phantom Dependency Audit",
+              "Babel AST traversal cross-referenced against package.json",
+              "Declared packages never imported or required in source files",
+            ],
+            [
+              "Typosquatting Check",
+              "Levenshtein distance + conditional Groq AI classification",
+              "Lookalike package names (slopsquatting / maintainer hijack clones)",
+            ],
+            [
+              "Heuristic & Entropy Scanners",
+              "6 parallel static scanners + Shannon Entropy scoring",
+              "child_process/exec, eval/vm.runInContext, .ssh/.env reads, obfuscated payloads",
+            ],
+          ],
+        },
+        tradeoffs: [
+          {
+            title: "Fast local Babel AST + heuristics before conditional Groq AI escalation",
+            body: "Running LLM classification on every source file blows past token budgets and adds multi-second latency to clean installs. Executing deterministic AST and entropy checks locally first—and invoking Groq AI only on flagged findings to filter false positives (such as eval strings in documentation)—keeps clean-package overhead under 2 seconds.",
+            sidenote: {
+              n: 3,
+              text: "Scan telemetry and audit outcomes persist to MongoDB Atlas for ags history queries.",
+            },
           },
           {
-            title: "Transient Timeout vs. Permanent 404 Separation",
-            body: "Distinguishes transient 403/429/timeout failures from deterministic HTTP 404/410 responses or Workday generic search redirects so healthy boards stay active. Greenhouse postings hydrate via direct JSON board APIs first before falling back to HTML/SPA parsing.",
-          },
-          {
-            title: "Fact-Locked Scoring & Multi-LLM Fallback",
-            body: "Grounds eligibility scoring and form drafting strictly in profile_facts.json, routing across Gemini, Groq (with cooldown persistence and prompt-budget trimming), and local Ollama inside a FastAPI + SQLite dashboard.",
+            title: "Static AST import graph inspection over runtime container sandboxing",
+            body: "Spinning up full Linux containers per npm install adds operational weight on developer laptops. Inspecting unpacked tarballs statically in /tmp catches phantom dependencies and hook vectors before any script runs, though dynamic require() expressions require heuristic flagging.",
+            sidenote: null,
           },
         ],
         verification: [
-          "Verified via PyTest regression suites covering direct ATS URL canonicalization, dead-page 404/redirect gating, multi-provider LLM cooldown/fallback behavior, and SQLite state persistence on Linux.",
+          "Awarded 3rd Place at MLH HackByte 4.0.",
+          "Published as aegis-ast on npm with <2s measured overhead on clean packages and full scan telemetry stored in MongoDB Atlas.",
         ],
+        nextChange:
+          "Resolve transitive dependency lockfiles recursively inside the /tmp sandbox so phantom-dependency and lifecycle-hook checks cover nested dependencies rather than only direct manifest declarations.",
       },
     },
     {
-      index: "03",
-      slug: "resume-studio",
-      title: "Resume Studio",
-      subtitle: "Deterministic Tailoring & Multi-Parser ATS Auditor",
-      period: "2026",
+      slug: "jtorrent",
+      title: "JTorrent",
+      marker: "Jan 2026 · Java Sockets",
       summary:
-        "Local resume tailoring engine compiling single-page deterministic PDFs and auditing extracted text layers against a verified project bank.",
-      stack: ["Python", "SQLite", "HTML/CSS → PDF", "PyMuPDF", "FastAPI"],
-      outcome:
-        "Guarantees single-page, single-column deterministic PDF output with automated PyMuPDF ATS parsing audits and zero unverified claims.",
-      links: {
-        // TODO: Add standalone GitHub repo URL if Resume Studio is split out of Multi-agent-Job-applying-Agent-.
-        github: null,
-        live: null,
-      },
+        "Multi-threaded BitTorrent client implemented from scratch in Java over raw TCP sockets with custom Bencode parsing and SHA-1 piece verification.",
       caseStudy: {
-        role: "Document Pipeline & Verification Tooling",
-        environment: "Python · SQLite · Local Web UI · PyMuPDF",
-        problem:
-          "Multi-column resume templates frequently scramble reading order across ATS parsers, while free-form LLM tailoring introduces unverified skills or causes unpredictable two-page overflows.",
-        diagramId: "resume-studio",
-        decisions: [
+        date: "January 2026",
+        scope: "Network Protocol Client & Concurrent Swarm Engine",
+        repoUrl: "https://github.com/BitForge95/p2p-transfer",
+        repoLabel: "github.com/BitForge95/p2p-transfer",
+        repoNote: null,
+        figure: null,
+        problem: [
           {
-            title: "Zero-Hallucination Verified Bank Locking",
-            body: "Selects and reorders bullets exclusively from a structured verified project and experience bank (profile_facts.json) scored against a target JD rubric. _close_verified_ats_gaps injects only verbatim verified terms and rejects unverified skills.",
+            text: "Implementing the BitTorrent Peer Wire Protocol without third-party networking libraries requires managing strict binary framing, partial TCP reads, and peer state transitions (Choked, Unchoked, Interested) across unreliable swarm peers.",
+            sidenote: {
+              n: 1,
+              text: "Built strictly with standard JDK 17+ packages: java.net, java.nio, java.io, java.security, and java.util.concurrent.",
+            },
           },
           {
-            title: "Deterministic Single-Page, Single-Column PDF Pipeline",
-            body: "Renders clean single-column HTML/CSS into a deterministic single-page A4 PDF so visual hierarchy and extracted text order remain identical across parsers.",
+            text: "Concurrent workers requesting 16KB blocks across 50+ simultaneous peers risk race conditions, duplicate block downloads, and silent data corruption unless piece state and cryptographic verification are synchronized.",
+            sidenote: {
+              n: 2,
+              text: "Listed on resume.pdf as Java BitTorrent Client supporting 50+ concurrent peer connections and 100MB+ files.",
+            },
+          },
+        ],
+        artifact: {
+          title: "Primary Artifact — Peer Wire Protocol & Integrity Pipeline (p2p-transfer)",
+          caption:
+            "Protocol sequence and native Java concurrency boundaries from .torrent metadata decoding through final file assembly.",
+          type: "table",
+          columns: ["Layer", "Protocol / Implementation Detail", "Guarantee"],
+          rows: [
+            [
+              "Metadata & Tracker",
+              "Custom recursive Bencode decoder; SHA-1 info_hash HTTP tracker requests",
+              "Decodes nested dictionaries/lists and compact binary peer lists",
+            ],
+            [
+              "Peer Wire Handshake",
+              "Raw TCP Socket + 68-byte binary BitTorrent handshake & BITFIELD/HAVE parsing",
+              "Tracks per-peer piece bitmasks and Choked/Unchoked state machine",
+            ],
+            [
+              "Swarm Concurrency",
+              "ExecutorService thread pool + synchronized piece state locks; 16KB block requests",
+              "50+ concurrent peer connections without duplicate piece assignments",
+            ],
+            [
+              "Zero-Trust Verification",
+              "Per-piece SHA-1 digest check vs. torrent signature; resume scan + Stitcher",
+              "Drops corrupted/malicious peers; safe pause/resume for 100MB+ transfers",
+            ],
+          ],
+        },
+        tradeoffs: [
+          {
+            title: "Per-piece SHA-1 verification before disk commit over optimistic streaming writes",
+            body: "Buffering 16KB blocks and verifying the full piece SHA-1 digest against the torrent metadata before marking a piece complete prevents poisoned peers from corrupting assembled files, at the cost of holding one piece buffer in memory per active worker.",
+            sidenote: {
+              n: 3,
+              text: "On restart, existing local chunks are re-hashed to resume verified pieces cleanly.",
+            },
           },
           {
-            title: "Multi-Parser PyMuPDF Extraction Auditing",
-            body: "Runs audit_compiled_pdf_ats over the compiled PDF using PyMuPDF (fitz) to verify actual extracted text fidelity, section visibility, and single-page bounds before exposing the build in the split-pane studio UI.",
+            title: "Blocking TCP sockets on ExecutorService over custom NIO selector loops",
+            body: "Assigning peer connections to a bounded ExecutorService thread pool keeps the 68-byte handshake and length-prefixed frame reader readable and predictable for 50+ peers, while trading off the upper scalability ceiling of non-blocking epoll/NIO channels.",
+            sidenote: null,
           },
         ],
         verification: [
-          "Verified through automated PyTest suites (test_resume_studio_and_ats_audit.py and test_resume_tailoring_guardrails.py) confirming unverified-skill rejection, real PyMuPDF text-layer extraction audits, and studio API state transitions.",
+          "Verified multi-threaded swarm transfers across 50+ concurrent TCP peer connections and 100MB+ files with pause/resume piece re-hashing and automated final chunk stitching.",
         ],
+        nextChange:
+          "Add rarest-first piece selection and an endgame-mode duplicate request pass for the final few blocks so slow tail peers cannot stall transfer completion.",
       },
     },
     {
-      index: "04",
-      slug: "smart-crop-protection",
-      title: "Smart Crop Protection System",
-      subtitle: "Autonomous Solar Agricultural Bird-Deterrent Prototype",
-      period: "Nov 2026",
+      slug: "sentinel",
+      title: "Sentinel",
+      marker: "2026 · Node / BullMQ / Docker",
       summary:
-        "Field-oriented solar deterrent prototype integrating embedded sensing, electromechanical actuation, and acoustic/optical deterrence.",
-      stack: [
-        "BeagleBoard-AI",
-        "PIR + USB Cam",
-        "NEMA 17 Stepper",
-        "USB-to-DAC Audio",
-        "20W Solar + Li-ion",
-      ],
-      outcome:
-        "2 submitted IPR applications (methodology & design, Nov 2026) with a multidisciplinary CSE, Mechanical, ECE, and Design team.",
-      links: {
-        // TODO: Add public repository or IPR publication link when publicly available.
-        github: null,
-        live: null,
-      },
+        "Containerized Security Operations Center dashboard offloading heavy anomaly analysis to Redis/BullMQ workers while streaming WebSocket alerts.",
       caseStudy: {
-        role: "Embedded Compute & Systems Integration (Multidisciplinary Team: CSE, ME, ECE, Design)",
-        environment: "BeagleBoard-AI · 20W Solar Panel · 5000 mAh Li-ion · NEMA 17 · DAC Audio",
-        problem:
-          "Single-modality farm deterrents lose effectiveness as birds habituate, yet off-grid agricultural plots impose tight solar power budgets and require weather-resistant, non-lethal mechanical and acoustic hardware.",
-        diagramId: "smart-crop-protection",
-        decisions: [
+        date: "2026",
+        scope: "Containerized Full-Stack Telemetry & Async Queue Architecture",
+        repoUrl: "https://github.com/BitForge95/Sentinel",
+        repoLabel: "github.com/BitForge95/Sentinel",
+        repoNote: null,
+        figure: null,
+        problem: [
           {
-            title: "PIR-Gated Event Wake on BeagleBoard-AI",
-            body: "Top-mounted PIR sensors wake and gate USB camera inspection and deterrent actuation only upon motion events instead of running continuous high-draw compute and motor cycles.",
+            text: "Running anomaly scoring synchronously inside HTTP ingestion handlers blocks the Node.js event loop under bursty transaction traffic, delaying live WebSocket dashboard updates and analyst incident triage.",
+            sidenote: {
+              n: 1,
+              text: "Stack: React.js, Tailwind CSS, Recharts, Socket.io, Node.js, Express.js, MongoDB, Redis, BullMQ, and Docker Compose.",
+            },
           },
           {
-            title: "20W Solar + 5000 mAh Li-ion Power Envelope",
-            body: "Paired a 20W solar panel with a 5000 mAh Li-ion battery pack to sustain standby sensing while buffering peak current pulses from the stepper driver, audio amplifier, and strobe.",
+            text: "Security dashboards also require strict boundary controls so unauthenticated callers cannot query transaction logs or resolve incidents across analyst roles.",
+            sidenote: {
+              n: 2,
+              text: "Containerized via Docker Compose isolating frontend, backend API/workers, MongoDB, and Redis.",
+            },
+          },
+        ],
+        artifact: {
+          title: "Primary Artifact — Containerized Service & Security Boundaries (Sentinel)",
+          caption:
+            "Decoupled ingestion, worker queueing, real-time streaming, and access-control layers across Docker Compose services.",
+          type: "table",
+          columns: ["Service / Layer", "Technology", "Responsibility"],
+          rows: [
+            [
+              "Analyst UI",
+              "React.js · Recharts · Socket.io Client",
+              "Live transaction volume charting, alert feeds, server-side log search",
+            ],
+            [
+              "API & Auth Edge",
+              "Express.js · Helmet · express-rate-limit · HttpOnly JWT",
+              "Header hardening, DDoS rate limiting, Admin RBAC for incident resolution",
+            ],
+            [
+              "Async Queue & Workers",
+              "BullMQ · Redis",
+              "Offloads heavy AI/heuristic anomaly scoring off the API event loop",
+            ],
+            [
+              "Log Store",
+              "MongoDB (Mongoose indexed $regex controllers)",
+              "Persists transaction payloads and supports case-insensitive analyst search",
+            ],
+          ],
+        },
+        tradeoffs: [
+          {
+            title: "BullMQ + Redis worker decoupling over inline Express anomaly evaluation",
+            body: "Accepting payloads at the HTTP edge and pushing scoring jobs onto Redis-backed BullMQ queues protects Socket.io heartbeats and API latency during traffic spikes, introducing eventual consistency between ingestion and alert broadcast.",
+            sidenote: {
+              n: 3,
+              text: "Workers emit completion events back through Socket.io once scoring finishes.",
+            },
           },
           {
-            title: "Multi-Modal Non-Lethal Deterrence",
-            body: "Coordinated a NEMA 17 stepper motor and driver actuating a Reflect-a-Bird unit, a USB-to-DAC audio amplifier driving a waterproof speaker, and an optional light strobe to counter habituation.",
-          },
-          {
-            title: "Cross-Disciplinary Mechanical, ECE, and Design Co-Design",
-            body: "Collaborated across CSE, Mechanical, ECE, and Design contributors to align embedded control logic with weatherproof housing, sensor placement, and motor-mount tolerances.",
+            title: "HttpOnly JWT cookies + server-side RBAC over localStorage bearer tokens",
+            body: "Storing session tokens in HttpOnly cookies paired with Helmet headers and role checks on incident-resolution endpoints limits XSS token theft while requiring explicit CORS/cookie configuration across container origins.",
+            sidenote: null,
           },
         ],
         verification: [
-          "Integrated end-to-end solar, sensing, compute, and multi-actuator prototype across disciplines.",
-          "Submitted 2 IPR applications covering methodology and design in November 2026.",
+          "Packaged as a reproducible multi-container Docker Compose stack covering frontend, backend API, MongoDB, and Redis.",
         ],
+        nextChange:
+          "Replace $regex log filtering with MongoDB text/compound time-range indexes and cursor pagination so multi-million-row analyst queries stay bounded in scan cost.",
       },
     },
   ],
 
-  indexFilters: ["All", "Systems", "AI / ML", "Hardware", "Security"],
-
-  engineeringIndex: [
+  // Pruned high-signal flat ledger (zero duplicates with Selected Systems,
+  // linked ONLY when the public URL returned HTTP 200).
+  otherWork: [
     {
-      id: "ascon-aead128",
-      name: "NIST SP 800-232 Ascon-AEAD128",
-      category: "Security",
-      tags: ["Security", "Systems"],
       year: "2026",
-      stack: "C",
-      summary:
-        "Standards-aligned C implementation of the NIST SP 800-232 Ascon-AEAD128 lightweight authenticated encryption algorithm.",
-      github: null,
-      live: null,
+      name: "G.A.R.D.",
+      url: "https://github.com/BitForge95/G.A.R.D.",
+      note: "Concurrent zero-trust Federated Learning parameter server in Go, Python, and PyTorch isolating poisoned asynchronous client gradient updates.",
     },
     {
-      id: "medicinal-plant",
-      name: "Indian Medicinal Plant Classification",
-      category: "AI / ML",
-      tags: ["AI / ML"],
       year: "2026",
-      stack: "Python · Keras",
-      summary:
-        "Deep learning image classification pipeline for identifying Indian medicinal plant species.",
-      github: null,
-      live: null,
-    },
-    {
-      id: "fusion-6-dept",
       name: "Fusion ERP — Department Module (6-DEPT)",
-      category: "Systems",
-      tags: ["Systems"],
-      year: "2026",
-      stack: "Django · DRF · SQL",
-      summary:
-        "Role- and program-scoped department announcements and HOD-approved inventory stock request and movement logging.",
-      github: null,
-      live: null,
+      url: "https://github.com/FusionIIIT/Fusion-Integrated/pull/482",
+      note: "Django/DRF module (PR #482) for role- and program-scoped department announcements, HOD stock-request approvals, and atomic movement logging.",
     },
     {
-      id: "neuroalign",
-      name: "NeuroAlign",
-      category: "Systems",
-      tags: ["Systems", "AI / ML"],
       year: "2026",
-      stack: "Python · C++ · PyTorch",
-      summary:
-        "Out-of-core zero-copy numpy.memmap & nibabel pipeline aligning 50GB+ Neuropixels, 60 FPS video, and BIDS fMRI into HDF5 within ~50MB RAM in <200ms.",
-      github: "https://github.com/BitForge95/High-Performance-Neuro-Data-Pipeline",
-      live: "https://pypi.org/project/neuro-align/",
-      liveLabel: "PyPI",
+      name: "NIST SP 800-232 Ascon-AEAD128",
+      url: null,
+      note: "Standards-aligned C implementation of the NIST SP 800-232 Ascon-AEAD128 lightweight authenticated encryption specification.",
     },
     {
-      id: "aegis-ast",
-      name: "Aegis-AST",
-      category: "Security",
-      tags: ["Security", "Systems"],
       year: "2026",
-      stack: "TypeScript · Node.js · Babel AST",
-      summary:
-        "Zero-trust npm supply-chain scanner with /tmp sandboxing, Shannon Entropy heuristics, MongoDB Atlas telemetry, and <2s clean-package overhead.",
-      github: "https://github.com/BitForge95/Aegis",
-      live: "https://www.npmjs.com/package/aegis-ast",
-      liveLabel: "npm",
-    },
-    {
-      id: "sentinel",
-      name: "Sentinel SOC Platform",
-      category: "Security",
-      tags: ["Security", "Systems"],
-      year: "2026",
-      stack: "React · Node.js · BullMQ · Docker",
-      summary:
-        "Containerized Security Operations Center dashboard with Socket.io alert streaming and Redis/BullMQ threat-ingestion queues.",
-      github: "https://github.com/BitForge95/Sentinel",
-      live: null,
-    },
-    {
-      id: "oauth-compass",
       name: "OAuth Compass",
-      category: "AI / ML",
-      tags: ["AI / ML", "Systems"],
-      year: "2026",
-      stack: "Next.js · TypeScript · Gemini 2.5 Flash",
-      summary:
-        "Stateless OAuth setup guide generator pairing Promise.any parallel doc scraping with URL-safe Base64 playbook serialization.",
-      github: "https://github.com/BitForge95",
-      live: "https://oauth-compass-one.vercel.app",
-      liveLabel: "Live",
+      url: "https://oauth-compass-one.vercel.app",
+      note: "Stateless Next.js and TypeScript integration guide generator pairing Promise.any parallel doc scraping with URL-safe Base64 playbook serialization.",
     },
     {
-      id: "gard",
-      name: "GARD Parameter Server",
-      category: "AI / ML",
-      tags: ["AI / ML", "Security"],
       year: "2026",
-      stack: "Go · Python · PyTorch",
-      summary:
-        "Concurrent zero-trust Federated Learning parameter server isolating poisoned asynchronous client gradient updates.",
-      github: null,
-      live: null,
+      name: "Decentralized Land Registration",
+      url: "https://github.com/BitForge95/Land-Registration-Using-Blockchain",
+      note: "Permissioned Hyperledger Fabric v2.5 land registry with Java 17 chaincode, Spring Boot REST APIs, CouchDB world-state, and IPFS deed storage.",
     },
     {
-      id: "jtorrent",
-      name: "JTorrent Protocol Client",
-      category: "Systems",
-      tags: ["Systems"],
       year: "2026",
-      stack: "Java · TCP/UDP · Bencode",
-      summary:
-        "Concurrent BitTorrent peer wire protocol client over raw sockets with custom Bencode parsing and SHA-1 piece verification.",
-      github: null,
-      live: null,
+      name: "Indian Medicinal Plant Classification",
+      url: null,
+      note: "Deep learning image classification pipeline in Python and Keras for identifying Indian medicinal plant species.",
     },
     {
-      id: "chain-lens",
-      name: "Chain Lens",
-      category: "Systems",
-      tags: ["Systems", "Security"],
-      year: "2026",
-      stack: "Rust · Node.js",
-      summary:
-        "Binary Bitcoin block and transaction wire-format parser supporting Legacy, SegWit, and Taproot serialization.",
-      github: null,
-      live: null,
-    },
-    {
-      id: "land-registry",
-      name: "Decentralized Land Registry",
-      category: "Systems",
-      tags: ["Systems"],
-      year: "2026",
-      stack: "Hyperledger Fabric · Java 17 · IPFS",
-      summary:
-        "Permissioned ULPIN land registry using Spring Boot services, CouchDB world-state queries, and IPFS deed storage.",
-      github: null,
-      live: null,
-    },
-    {
-      id: "clustify",
-      name: "Clustify Mail Cleanup",
-      category: "Systems",
-      tags: ["Systems"],
       year: "2025",
-      stack: "JavaScript · Chrome API · OAuth 2.0",
-      summary:
-        "Chrome extension processing 1,000+ emails per session using automated keyword filtering and OAuth 2.0.",
-      github: null,
-      live: null,
-    },
-    {
-      id: "smart-crop-index",
-      name: "Smart Crop Protection System",
-      category: "Hardware",
-      tags: ["Hardware"],
-      year: "2026",
-      stack: "BeagleBoard-AI · Solar · NEMA 17",
-      summary:
-        "Autonomous solar-powered bird-deterrent prototype with PIR-gated vision, stepper, and DAC audio (2 IPR applications, Nov 2026).",
-      caseStudySlug: "smart-crop-protection",
-      github: null,
-      live: null,
-    },
-    {
-      id: "robo-rush",
-      name: "Robo Rush Autonomous Robot",
-      category: "Hardware",
-      tags: ["Hardware"],
-      year: "2025",
-      stack: "Embedded · Robotics",
-      summary:
-        "Designed, built, and tuned a competitive robot to 6th place in Robo Rush.",
-      github: null,
-      live: null,
+      name: "Clustify",
+      url: "https://github.com/BitForge95/Clustify-Chromium",
+      note: "Chrome extension processing 1,000+ emails per session via automated keyword filtering and persistent OAuth 2.0 sessions.",
     },
   ],
 
-  ledger: [
-    {
-      period: "Nov 2026",
-      title: "2 Submitted IPR Applications — Methodology & Design",
-      detail:
-        "Filed two intellectual property applications for the Smart Crop Protection System developed with a multidisciplinary CSE, Mechanical, ECE, and Design team.",
-    },
+  background: [
     {
       period: "Sep 2026",
-      title: "National Semi-Finalist — Flipkart GRiD 8.0",
-      detail: "Advanced to national semi-finals in Flipkart Early Careers engineering track.",
+      text: "National Semi-Finalist in Flipkart GRiD 8.0 (Early Careers engineering track).",
+      url: null,
     },
     {
       period: "May – Jun 2026",
-      title: "Co-Maintainer & Lead Developer — Splitt",
-      detail:
-        "Guided architecture and TypeScript/Node pull-request reviews for a campus sharing platform (React 18, Vite, TanStack Query, Express, Prisma, PostgreSQL).",
+      text: "Co-Maintainer & Lead Developer at Splitt (React 18, TypeScript, Express.js, Prisma, PostgreSQL).",
+      url: "https://github.com/bsoc-bitbyte/Splitt",
     },
     {
-      period: "Mar 2026 – Present",
-      title: "Contributor — experanto (INCF) & Neurobagel (bagel-cli)",
-      detail:
-        "Authored MagicMock PyTest suites for experiment data routing in experanto and strict JSON-LD validation tests in bagel-cli (PR #656).",
-      link: "https://github.com/sensorium-competition/experanto/issues?q=is%3Apr%20author%3ABitForge95",
-      linkLabel: "experanto PRs",
+      period: "Mar 2026 –",
+      text: "Open-source contributor to experanto (INCF) and Neurobagel bagel-cli (MagicMock PyTest suites & JSON-LD validation).",
+      url: "https://github.com/sensorium-competition/experanto",
     },
     {
       period: "Mar 2026",
-      title: "3rd Place at MLH HackByte 4.0 & phys2bids Contributor",
-      detail:
-        "Placed 3rd with Aegis-AST (zero-trust npm supply chain CLI); improved CLI usability and pad-option documentation upstream in physiopy/phys2bids.",
-      link: "https://github.com/physiopy/phys2bids/issues?q=is%3Apr+author%3ABitForge95",
-      linkLabel: "phys2bids PRs",
+      text: "3rd Place at MLH HackByte 4.0 (Aegis-AST) and upstream contributor to physiopy/phys2bids.",
+      url: "https://github.com/physiopy/phys2bids",
     },
     {
-      period: "Dec 2025 – Present",
-      title: "Core Contributor — bids-validator (INCF)",
-      detail:
-        "Engineered recursive validation logic for derivative BIDS datasets, OSC-8 terminal Markdown formatting, and esbuild code-splitting.",
-      link: "https://github.com/bids-standard/bids-validator/issues?q=is%3Apr%20author%3ABitForge95",
-      linkLabel: "bids-validator PRs",
+      period: "Dec 2025 –",
+      text: "Core Contributor to bids-validator (INCF): recursive derivative validation, OSC-8 terminal Markdown formatting, esbuild splitting.",
+      url: "https://github.com/bids-standard/bids-validator",
     },
     {
       period: "2025 – 2026",
-      title: "Competitive Programming & Systems Hackathon",
-      detail:
-        "1st Place in 24-Hour Systems Hackathon (IIITDM Jabalpur); LeetCode 1666 Rating (300+ DSA problems); CodeChef Global Rank 926 in Starters 216 (1297, 2-Star).",
+      text: "1st Place in 24-Hour Systems Hackathon (IIITDM Jabalpur); LeetCode 1666 (300+ DSA problems); CodeChef Global Rank 926 in Starters 216 (1297, 2-Star).",
+      url: null,
     },
     {
       period: "Feb 2025",
-      title: "Technical Volunteer — HackByte 3.0",
-      detail:
-        "Resolved runtime, environment, and integration bottlenecks in real time for 200+ hackathon participants.",
+      text: "Technical Volunteer at HackByte 3.0 — real-time debugging and environment troubleshooting for 200+ participants.",
+      url: null,
     },
     {
       period: "2024 – 2028",
-      title: "B.Tech CSE — IIITDM Jabalpur",
-      detail:
-        "8.2 / 10.0 CGPA · Coursework: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, Computer Organization & Architecture, Cryptography & Network Security, AI, Software Engineering.",
-    },
-  ],
-
-  stackTable: [
-    {
-      category: "Languages",
-      items: "C, C++, Python, TypeScript, JavaScript, Java, Go, Rust, SQL",
-    },
-    {
-      category: "Systems & Cloud",
-      items:
-        "AWS SAM, DynamoDB, Lambda, KMS, SSM, Docker, Linux, FastAPI, Django, Node.js, PostgreSQL, SQLite, Redis",
-    },
-    {
-      category: "AI & Data",
-      items:
-        "PyTorch, Keras, NumPy, Pandas, SciPy, Scikit-learn, PyMuPDF, Multi-LLM Routing (Gemini, Groq, Ollama)",
-    },
-    {
-      category: "Hardware & Tooling",
-      items:
-        "BeagleBoard-AI, PIR / USB Camera / Stepper & DAC Audio Interfacing, 20W Solar + Li-ion Budgeting, Git, PyTest, Playwright, axe-core",
+      text: "B.Tech CSE, IIITDM Jabalpur (8.2 / 10.0 CGPA). Coursework: DSA, Operating Systems, DBMS, Computer Networks, COA, Cryptography & Network Security, AI, Software Engineering.",
+      url: null,
     },
   ],
 };
