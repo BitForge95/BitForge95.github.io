@@ -2,28 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FDFDFB" />
     <title>Charan Sai Guttula</title>
     <meta
       name="description"
-      content="Charan Sai Guttula — B.Tech CSE '28 at IIITDM Jabalpur. Serverless systems, local-first AI tooling, security engineering, and embedded hardware."
+      content="Charan Sai Guttula: B.Tech CSE '28 at IIITDM Jabalpur. Backend systems, security tooling, and high-throughput data pipelines."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bitforge95.github.io/" />
     <meta property="og:title" content="Charan Sai Guttula" />
     <meta
       property="og:description"
-      content="Systems, backend engineering, and archival project notes by Charan Sai Guttula (IIITDM Jabalpur '28)."
+      content="Backend systems, security tooling, and archival engineering monographs by Charan Sai Guttula (IIITDM Jabalpur '28)."
     />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Charan Sai Guttula" />
     <meta
       name="twitter:description"
-      content="Systems, backend engineering, and archival project notes by Charan Sai Guttula (IIITDM Jabalpur '28)."
+      content="Backend systems, security tooling, and archival engineering monographs by Charan Sai Guttula (IIITDM Jabalpur '28)."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,10 +34,7 @@
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var isDark = stored ? stored === "dark" : Boolean(prefersDark);
+          var isDark = stored === "dark";
           var root = document.documentElement;
           if (isDark) {
             root.classList.add("dark");

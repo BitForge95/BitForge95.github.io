@@ -24,13 +24,13 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="pb-14">
+    <section id="top" className="pb-4">
       <div className="space-y-4 text-[17.5px] leading-[1.65] text-ink">
         {identity.introParagraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
 
-        <p className="pt-1 font-sans text-[14px] leading-[1.65] text-muted">
+        <p className="pt-1 font-sans text-[14.5px] leading-[1.65] text-body">
           <a
             href={identity.links.resume}
             target="_blank"
@@ -39,7 +39,7 @@ export default function Hero() {
           >
             Resume (PDF)
           </a>
-          {" · "}
+          <span className="text-muted">{" · "}</span>
           <a
             href={identity.links.github}
             target="_blank"
@@ -48,7 +48,7 @@ export default function Hero() {
           >
             GitHub
           </a>
-          {" · "}
+          <span className="text-muted">{" · "}</span>
           <a
             href={identity.links.linkedin}
             target="_blank"
@@ -57,16 +57,16 @@ export default function Hero() {
           >
             LinkedIn
           </a>
-          {" · "}
+          <span className="text-muted">{" · "}</span>
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="editorial-link font-mono text-[13px] text-ink"
+            className="editorial-link font-mono text-[13.5px] text-ink"
           >
             {identity.email}
           </button>
           {copied ? (
-            <span className="ml-1.5 font-sans text-[13px] text-accent">
+            <span className="ml-1.5 font-sans text-[13.5px] text-accent">
               (copied)
             </span>
           ) : null}

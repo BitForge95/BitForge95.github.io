@@ -1,28 +1,38 @@
 import React from "react";
 import { PORTFOLIO } from "../data/portfolio";
 
-export default function TopBar({ onNavigateSection }) {
+export default function TopBar({ onNavigateSection, isCaseStudy = false }) {
   const { identity } = PORTFOLIO;
+
+  const brandContent = (
+    <a
+      href="#top"
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigateSection("top");
+      }}
+      className="no-underline text-ink transition-colors duration-150 hover:text-accent"
+    >
+      {identity.name}
+    </a>
+  );
 
   return (
     <header className="pb-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h1 className="font-serif text-[19px] font-semibold leading-snug text-ink">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateSection("top");
-            }}
-            className="no-underline hover:text-accent transition-colors duration-150"
-          >
-            {identity.name}
-          </a>
-        </h1>
+        {isCaseStudy ? (
+          <div className="font-serif text-[19px] font-semibold leading-snug text-ink">
+            {brandContent}
+          </div>
+        ) : (
+          <h1 className="font-serif text-[19px] font-semibold leading-snug text-ink">
+            {brandContent}
+          </h1>
+        )}
 
         <nav
           aria-label="Primary"
-          className="flex items-baseline gap-5 font-sans text-[14px] text-muted"
+          className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-sans text-[14px] text-muted sm:gap-x-5"
         >
           <a
             href="#systems"
@@ -43,6 +53,16 @@ export default function TopBar({ onNavigateSection }) {
             className="editorial-link"
           >
             Index
+          </a>
+          <a
+            href="#background"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateSection("background");
+            }}
+            className="editorial-link"
+          >
+            Background
           </a>
           <a
             href={identity.links.resume}

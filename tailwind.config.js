@@ -33,9 +33,10 @@ module.exports = {
       colors: {
         ground: "var(--bg-ground)",
         artifact: "var(--bg-artifact)",
-        ink: "var(--ink-primary)",
-        muted: "var(--ink-secondary)",
         rule: "var(--rule)",
+        ink: "var(--ink-primary)",
+        body: "var(--ink-body)",
+        muted: "var(--ink-muted)",
         accent: "var(--accent)",
       },
     },

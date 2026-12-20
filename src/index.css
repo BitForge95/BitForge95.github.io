@@ -5,18 +5,20 @@
 :root {
   --bg-ground: #fdfdfb;
   --bg-artifact: #f5f5f1;
-  --ink-primary: #1a1a1c;
-  --ink-secondary: #5a5e66;
-  --rule: #d8dce2;
+  --rule: #e2e4e9;
+  --ink-primary: #18181b;
+  --ink-body: #3f434a;
+  --ink-muted: #636872;
   --accent: #1b4d7e;
 }
 
 html.dark {
   --bg-ground: #111113;
-  --bg-artifact: #18181b;
-  --ink-primary: #e4e4e7;
-  --ink-secondary: #8e929b;
-  --rule: #27272a;
+  --bg-artifact: #17181c;
+  --rule: #24262b;
+  --ink-primary: #ececef;
+  --ink-body: #b6bac4;
+  --ink-muted: #858a94;
   --accent: #7baad6;
 }
 
@@ -71,15 +73,25 @@ html.dark {
   text-decoration-color: var(--accent);
 }
 
-.editorial-link-accent {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--rule);
-  transition: color 150ms ease, text-decoration-color 150ms ease;
+.system-arrow {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--ink-muted);
+  transition: transform 150ms ease, color 150ms ease;
 }
 
-.editorial-link-accent:hover {
-  text-decoration-color: var(--accent);
+.group:hover .system-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link,
+  .system-arrow {
+    transition: none;
+  }
+
+  .group:hover .system-arrow {
+    transform: none;
+  }
 }

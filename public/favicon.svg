@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #FDFDFB; stroke: #E2E4E9; }
+    text { fill: #18181B; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #111113; stroke: #24262B; }
+      text { fill: #ECECEF; }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" rx="8" stroke-width="2" />
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="40"
+    font-weight="600"
+  >C</text>
+</svg>

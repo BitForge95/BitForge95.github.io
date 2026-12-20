@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { getFlagshipBySlug } from "./data/portfolio";
 import TopBar from "./components/TopBar";
 import Hero from "./components/Hero";
@@ -48,7 +48,6 @@ export default function App() {
       ? parseWorkSlugFromHash(window.location.hash)
       : null
   );
-  const savedScrollYRef = useRef(0);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -59,36 +58,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!mq) return undefined;
-
-    function handleSystemChange(e) {
-      try {
-        if (localStorage.getItem("theme")) return;
-      } catch {
-        // Proceed with system theme
-      }
-      const next = e.matches ? "dark" : "light";
-      const root = document.documentElement;
-      root.classList.toggle("dark", e.matches);
-      root.style.colorScheme = next;
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        meta.setAttribute("content", e.matches ? "#111113" : "#FDFDFB");
-      }
-      setTheme(next);
-    }
-
-    mq.addEventListener("change", handleSystemChange);
-    return () => mq.removeEventListener("change", handleSystemChange);
-  }, []);
-
-  useEffect(() => {
     function handleHashChange() {
       const slug = parseWorkSlugFromHash(window.location.hash);
       setActiveSlug(slug);
       if (slug) {
-        window.scrollTo({ top: 0, behavior: "auto" });
+        window.scrollTo(0, 0);
       }
     }
 
@@ -96,19 +70,21 @@ export default function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
+  useEffect(() => {
+    if (activeSlug) {
+      window.scrollTo(0, 0);
+    }
+  }, [activeSlug]);
+
   const openCaseStudy = useCallback((slug) => {
     const project = getFlagshipBySlug(slug);
     if (!project) return;
-    if (!parseWorkSlugFromHash(window.location.hash)) {
-      savedScrollYRef.current = window.scrollY;
-    }
     const targetHash = `#/work/${slug}`;
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
-    } else {
-      setActiveSlug(slug);
     }
-    window.scrollTo({ top: 0, behavior: "auto" });
+    setActiveSlug(slug);
+    window.scrollTo(0, 0);
   }, []);
 
   const closeCaseStudy = useCallback(() => {
@@ -116,26 +92,43 @@ export default function App() {
       window.history.pushState(
         null,
         "",
-        `${window.location.pathname}${window.location.search}#systems`
+        `${window.location.pathname}${window.location.search}`
       );
     }
     setActiveSlug(null);
-    requestAnimationFrame(() => {
-      if (savedScrollYRef.current > 0) {
-        window.scrollTo({ top: savedScrollYRef.current, behavior: "auto" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }
-    });
+    window.scrollTo(0, 0);
   }, []);
 
-  const navigateToSection = useCallback((sectionId) => {
-    if (sectionId === "top") {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      return;
-    }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto" });
-  }, []);
+  const navigateToSection = useCallback(
+    (sectionId) => {
+      const targetHash = sectionId === "top" ? "" : `#${sectionId}`;
+      if (activeSlug) {
+        window.history.pushState(
+          null,
+          "",
+          `${window.location.pathname}${window.location.search}${targetHash}`
+        );
+        setActiveSlug(null);
+        requestAnimationFrame(() => {
+          if (sectionId === "top") {
+            window.scrollTo(0, 0);
+          } else {
+            document
+              .getElementById(sectionId)
+              ?.scrollIntoView({ behavior: "auto" });
+          }
+        });
+        return;
+      }
+
+      if (sectionId === "top") {
+        window.scrollTo(0, 0);
+        return;
+      }
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto" });
+    },
+    [activeSlug]
+  );
 
   const activeProject = activeSlug ? getFlagshipBySlug(activeSlug) : null;
 
@@ -143,6 +136,9 @@ export default function App() {
     <div className="min-h-screen bg-ground text-ink">
       {activeProject ? (
         <div className="mx-auto max-w-[960px] px-5 pt-12 sm:px-6 sm:pt-20">
+          <div className="max-w-[62ch]">
+            <TopBar onNavigateSection={navigateToSection} isCaseStudy />
+          </div>
           <main>
             <CaseStudyView
               project={activeProject}

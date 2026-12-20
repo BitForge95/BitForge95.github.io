@@ -3,8 +3,7 @@
 // public/resume.pdf, profile_facts.json, and verified public GitHub repositories.
 //
 // Remaining TODOs for unlinked entries in Other Work:
-// - TODO: Add public GitHub repository URLs for `NIST SP 800-232 Ascon-AEAD128`
-//   and `Indian Medicinal Plant Classification` when published.
+// - TODO: Add public GitHub repository URL for `Indian Medicinal Plant Classification` when published.
 
 export const PORTFOLIO = {
   identity: {
@@ -53,7 +52,7 @@ export const PORTFOLIO = {
           },
         ],
         artifact: {
-          title: "Primary Artifact — Out-of-Core Alignment Benchmark (README.md)",
+          title: "Primary Artifact: Out-of-Core Alignment Benchmark (README.md)",
           caption:
             "Measured on standard consumer hardware (16GB RAM, NVMe SSD) comparing standard in-memory loading against NeuroAlign memory-mapped alignment.",
           type: "table",
@@ -128,7 +127,7 @@ export const PORTFOLIO = {
           },
         ],
         artifact: {
-          title: "Primary Artifact — Multi-Layer Supply-Chain Threat Matrix (src/scanner)",
+          title: "Primary Artifact: Multi-Layer Supply-Chain Threat Matrix (src/scanner)",
           caption:
             "Static and heuristic detection stages executed inside isolated /tmp tarball sandboxes prior to package installation.",
           type: "table",
@@ -159,7 +158,7 @@ export const PORTFOLIO = {
         tradeoffs: [
           {
             title: "Fast local Babel AST + heuristics before conditional Groq AI escalation",
-            body: "Running LLM classification on every source file blows past token budgets and adds multi-second latency to clean installs. Executing deterministic AST and entropy checks locally first—and invoking Groq AI only on flagged findings to filter false positives (such as eval strings in documentation)—keeps clean-package overhead under 2 seconds.",
+            body: "Running LLM classification on every source file blows past token budgets and adds multi-second latency to clean installs. Executing deterministic AST and entropy checks locally first, then invoking Groq AI only on flagged findings to filter false positives (such as eval strings in documentation), keeps clean-package overhead under 2 seconds.",
             sidenote: {
               n: 3,
               text: "Scan telemetry and audit outcomes persist to MongoDB Atlas for ags history queries.",
@@ -209,7 +208,7 @@ export const PORTFOLIO = {
           },
         ],
         artifact: {
-          title: "Primary Artifact — Peer Wire Protocol & Integrity Pipeline (p2p-transfer)",
+          title: "Primary Artifact: Peer Wire Protocol & Integrity Pipeline (p2p-transfer)",
           caption:
             "Protocol sequence and native Java concurrency boundaries from .torrent metadata decoding through final file assembly.",
           type: "table",
@@ -289,7 +288,7 @@ export const PORTFOLIO = {
           },
         ],
         artifact: {
-          title: "Primary Artifact — Containerized Service & Security Boundaries (Sentinel)",
+          title: "Primary Artifact: Containerized Service & Security Boundaries (Sentinel)",
           caption:
             "Decoupled ingestion, worker queueing, real-time streaming, and access-control layers across Docker Compose services.",
           type: "table",
@@ -341,8 +340,6 @@ export const PORTFOLIO = {
     },
   ],
 
-  // Pruned high-signal flat ledger (zero duplicates with Selected Systems,
-  // linked ONLY when the public URL returned HTTP 200).
   otherWork: [
     {
       year: "2026",
@@ -352,15 +349,9 @@ export const PORTFOLIO = {
     },
     {
       year: "2026",
-      name: "Fusion ERP — Department Module (6-DEPT)",
+      name: "Fusion ERP: Department Module (6-DEPT)",
       url: "https://github.com/FusionIIIT/Fusion-Integrated/pull/482",
       note: "Django/DRF module (PR #482) for role- and program-scoped department announcements, HOD stock-request approvals, and atomic movement logging.",
-    },
-    {
-      year: "2026",
-      name: "NIST SP 800-232 Ascon-AEAD128",
-      url: null,
-      note: "Standards-aligned C implementation of the NIST SP 800-232 Ascon-AEAD128 lightweight authenticated encryption specification.",
     },
     {
       year: "2026",
@@ -391,42 +382,50 @@ export const PORTFOLIO = {
   background: [
     {
       period: "Sep 2026",
-      text: "National Semi-Finalist in Flipkart GRiD 8.0 (Early Careers engineering track).",
+      title: "National Semi-Finalist, Flipkart GRiD 8.0",
+      detail: "Early Careers engineering track.",
       url: null,
     },
     {
-      period: "May – Jun 2026",
-      text: "Co-Maintainer & Lead Developer at Splitt (React 18, TypeScript, Express.js, Prisma, PostgreSQL).",
+      period: "May–Jun 2026",
+      title: "Co-Maintainer & Lead Developer, Splitt",
+      detail: "Architecture and pull-request reviews (React 18, TypeScript, Express.js, Prisma, PostgreSQL).",
       url: "https://github.com/bsoc-bitbyte/Splitt",
     },
     {
-      period: "Mar 2026 –",
-      text: "Open-source contributor to experanto (INCF) and Neurobagel bagel-cli (MagicMock PyTest suites & JSON-LD validation).",
+      period: "Mar 2026–now",
+      title: "Contributor, experanto (INCF) & Neurobagel bagel-cli",
+      detail: "MagicMock PyTest suites for experiment routing and JSON-LD schema validation.",
       url: "https://github.com/sensorium-competition/experanto",
     },
     {
       period: "Mar 2026",
-      text: "3rd Place at MLH HackByte 4.0 (Aegis-AST) and upstream contributor to physiopy/phys2bids.",
+      title: "3rd Place, MLH HackByte 4.0 & phys2bids Contributor",
+      detail: "Placed 3rd with Aegis-AST; upstream CLI usability fixes for physiological data formatting.",
       url: "https://github.com/physiopy/phys2bids",
     },
     {
-      period: "Dec 2025 –",
-      text: "Core Contributor to bids-validator (INCF): recursive derivative validation, OSC-8 terminal Markdown formatting, esbuild splitting.",
+      period: "Dec 2025–now",
+      title: "Core Contributor, bids-validator (INCF)",
+      detail: "Recursive derivative validation, OSC-8 terminal Markdown formatting, and esbuild code-splitting.",
       url: "https://github.com/bids-standard/bids-validator",
     },
     {
-      period: "2025 – 2026",
-      text: "1st Place in 24-Hour Systems Hackathon (IIITDM Jabalpur); LeetCode 1666 (300+ DSA problems); CodeChef Global Rank 926 in Starters 216 (1297, 2-Star).",
+      period: "2025–2026",
+      title: "1st Place, 24-Hour Systems Hackathon",
+      detail: "IIITDM Jabalpur.",
       url: null,
     },
     {
       period: "Feb 2025",
-      text: "Technical Volunteer at HackByte 3.0 — real-time debugging and environment troubleshooting for 200+ participants.",
+      title: "Technical Volunteer, HackByte 3.0",
+      detail: "Real-time debugging and environment troubleshooting for 200+ participants.",
       url: null,
     },
     {
-      period: "2024 – 2028",
-      text: "B.Tech CSE, IIITDM Jabalpur (8.2 / 10.0 CGPA). Coursework: DSA, Operating Systems, DBMS, Computer Networks, COA, Cryptography & Network Security, AI, Software Engineering.",
+      period: "2024–2028",
+      title: "B.Tech CSE, IIITDM Jabalpur",
+      detail: "8.2 / 10.0 CGPA. Coursework: DSA, Operating Systems, DBMS, Computer Networks, COA, Cryptography & Network Security, AI, Software Engineering.",
       url: null,
     },
   ],
