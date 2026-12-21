@@ -1,7 +1,7 @@
 import React from "react";
 import { PORTFOLIO } from "../data/portfolio";
 
-export default function BackgroundLedger() {
+export default function BackgroundLedger({ onOpenCaseStudy }) {
   return (
     <section id="background" className="mt-14 pb-14">
       <h2 className="mb-6 border-b border-rule pb-2 font-sans text-[13px] font-medium text-muted">
@@ -19,21 +19,23 @@ export default function BackgroundLedger() {
             </span>
             <div className="text-[16px] leading-[1.6]">
               <span className="font-medium text-ink">{entry.title}</span>
-              {entry.detail ? (
-                <span className="text-body">: {entry.detail}</span>
-              ) : null}
-              {entry.url ? (
-                <>
-                  {" "}
+              {entry.caseStudySlug ? (
+                <span className="text-body">
+                  : {entry.detailPrefix}
                   <a
-                    href={entry.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-link font-mono text-[12.5px] text-muted"
+                    href={`#/work/${entry.caseStudySlug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenCaseStudy(entry.caseStudySlug);
+                    }}
+                    className="editorial-link font-medium text-ink"
                   >
-                    repo ↗
+                    {entry.caseStudyLabel}
                   </a>
-                </>
+                  {entry.detailSuffix}
+                </span>
+              ) : entry.detail ? (
+                <span className="text-body">: {entry.detail}</span>
               ) : null}
             </div>
           </li>

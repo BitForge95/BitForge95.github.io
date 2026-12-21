@@ -45,6 +45,16 @@ export default function TopBar({ onNavigateSection, isCaseStudy = false }) {
             Systems
           </a>
           <a
+            href="#open-source"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateSection("open-source");
+            }}
+            className="editorial-link"
+          >
+            Open Source
+          </a>
+          <a
             href="#index"
             onClick={(e) => {
               e.preventDefault();
@@ -53,16 +63,6 @@ export default function TopBar({ onNavigateSection, isCaseStudy = false }) {
             className="editorial-link"
           >
             Index
-          </a>
-          <a
-            href="#background"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateSection("background");
-            }}
-            className="editorial-link"
-          >
-            Background
           </a>
           <a
             href={identity.links.resume}

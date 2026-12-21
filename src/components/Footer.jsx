@@ -16,7 +16,7 @@ export default function Footer({ theme, onToggleTheme }) {
           onClick={onToggleTheme}
           className="editorial-link font-sans text-[13px] text-muted"
         >
-          {theme === "dark" ? "Light" : "Dark"}
+          {theme === "dark" ? "Switch to Light" : "Switch to Dark"}
         </button>
       </div>
     </footer>

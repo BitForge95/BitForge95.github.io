@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FDFDFB" />
+    <meta name="theme-color" content="#111113" />
     <title>Charan Sai Guttula</title>
     <meta
       name="description"
@@ -34,7 +34,7 @@
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var isDark = stored === "dark";
+          var isDark = stored ? stored === "dark" : true;
           var root = document.documentElement;
           if (isDark) {
             root.classList.add("dark");

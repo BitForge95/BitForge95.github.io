@@ -3,6 +3,7 @@ import { getFlagshipBySlug } from "./data/portfolio";
 import TopBar from "./components/TopBar";
 import Hero from "./components/Hero";
 import SelectedSystems from "./components/SelectedSystems";
+import OpenSourceLedger from "./components/OpenSourceLedger";
 import EngineeringIndex from "./components/EngineeringIndex";
 import BackgroundLedger from "./components/BackgroundLedger";
 import CaseStudyView from "./components/CaseStudyView";
@@ -18,22 +19,34 @@ function parseWorkSlugFromHash(hash) {
 
 function getInitialTheme() {
   if (typeof document !== "undefined") {
-    return document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        return stored;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    if (document.documentElement.classList.contains("dark")) {
+      return "dark";
+    }
   }
-  return "light";
+  return "dark";
 }
 
-function applyTheme(nextTheme) {
+function syncDocumentTheme(theme) {
   const root = document.documentElement;
-  const isDark = nextTheme === "dark";
+  const isDark = theme === "dark";
   root.classList.toggle("dark", isDark);
   root.style.colorScheme = isDark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
     meta.setAttribute("content", isDark ? "#111113" : "#FDFDFB");
   }
+}
+
+function applyTheme(nextTheme) {
+  syncDocumentTheme(nextTheme);
   try {
     localStorage.setItem("theme", nextTheme);
   } catch {
@@ -56,6 +69,10 @@ export default function App() {
       return next;
     });
   }, []);
+
+  useEffect(() => {
+    syncDocumentTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     function handleHashChange() {
@@ -156,8 +173,9 @@ export default function App() {
           <main>
             <Hero />
             <SelectedSystems onOpenCaseStudy={openCaseStudy} />
+            <OpenSourceLedger />
             <EngineeringIndex />
-            <BackgroundLedger />
+            <BackgroundLedger onOpenCaseStudy={openCaseStudy} />
           </main>
           <Footer theme={theme} onToggleTheme={toggleTheme} />
         </div>

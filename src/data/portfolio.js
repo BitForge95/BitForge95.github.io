@@ -340,6 +340,59 @@ export const PORTFOLIO = {
     },
   ],
 
+  openSource: [
+    {
+      period: "Dec 2025–now",
+      repos: [
+        {
+          name: "bids-validator",
+          url: "https://github.com/bids-standard/bids-validator/pulls?q=is%3Apr+state%3Aclosed+author%3ABitForge95",
+        },
+      ],
+      role: "Core Contributor (INCF)",
+      detail:
+        "recursive derivative validation, OSC-8 terminal Markdown formatting, and esbuild splitting.",
+    },
+    {
+      period: "May–Jun 2026",
+      repos: [
+        {
+          name: "Splitt",
+          url: "https://github.com/bsoc-bitbyte/Splitt",
+        },
+      ],
+      role: "Co-Maintainer & Lead Developer",
+      detail: "React 18, TypeScript, Express.js, Prisma, and PostgreSQL.",
+    },
+    {
+      period: "Mar 2026–now",
+      repos: [
+        {
+          name: "experanto",
+          url: "https://github.com/sensorium-competition/experanto/pull/113",
+        },
+        {
+          name: "bagel-cli",
+          url: "https://github.com/neurobagel/bagel-cli/pull/656",
+        },
+      ],
+      role: "Upstream Contributor (INCF & Neurobagel)",
+      detail: "MagicMock PyTest isolation suites and JSON-LD validation.",
+    },
+    {
+      period: "Mar 2026",
+      repos: [
+        {
+          name: "phys2bids",
+          url: "https://github.com/physiopy/phys2bids/pull/488",
+        },
+      ],
+      role: "Upstream Contributor (physiopy)",
+      detail:
+        "CLI usability and documentation improvements for the pad option in physiological data formatting.",
+    },
+  ],
+
   otherWork: [
     {
       year: "2026",
@@ -382,51 +435,30 @@ export const PORTFOLIO = {
   background: [
     {
       period: "Sep 2026",
-      title: "National Semi-Finalist, Flipkart GRiD 8.0",
-      detail: "Early Careers engineering track.",
-      url: null,
-    },
-    {
-      period: "May–Jun 2026",
-      title: "Co-Maintainer & Lead Developer, Splitt",
-      detail: "Architecture and pull-request reviews (React 18, TypeScript, Express.js, Prisma, PostgreSQL).",
-      url: "https://github.com/bsoc-bitbyte/Splitt",
-    },
-    {
-      period: "Mar 2026–now",
-      title: "Contributor, experanto (INCF) & Neurobagel bagel-cli",
-      detail: "MagicMock PyTest suites for experiment routing and JSON-LD schema validation.",
-      url: "https://github.com/sensorium-competition/experanto",
+      title: "Flipkart GRiD 8.0",
+      detail: "National Semi-Finalist (Early Careers engineering track).",
+      caseStudySlug: null,
     },
     {
       period: "Mar 2026",
-      title: "3rd Place, MLH HackByte 4.0 & phys2bids Contributor",
-      detail: "Placed 3rd with Aegis-AST; upstream CLI usability fixes for physiological data formatting.",
-      url: "https://github.com/physiopy/phys2bids",
-    },
-    {
-      period: "Dec 2025–now",
-      title: "Core Contributor, bids-validator (INCF)",
-      detail: "Recursive derivative validation, OSC-8 terminal Markdown formatting, and esbuild code-splitting.",
-      url: "https://github.com/bids-standard/bids-validator",
+      title: "MLH HackByte 4.0",
+      detailPrefix: "3rd Place overall for ",
+      caseStudySlug: "aegis-ast",
+      caseStudyLabel: "Aegis-AST",
+      detailSuffix: ".",
     },
     {
       period: "2025–2026",
-      title: "1st Place, 24-Hour Systems Hackathon",
-      detail: "IIITDM Jabalpur.",
-      url: null,
-    },
-    {
-      period: "Feb 2025",
-      title: "Technical Volunteer, HackByte 3.0",
-      detail: "Real-time debugging and environment troubleshooting for 200+ participants.",
-      url: null,
+      title: "24-Hour Systems Hackathon (IIITDM Jabalpur)",
+      detail: "1st Place.",
+      caseStudySlug: null,
     },
     {
       period: "2024–2028",
       title: "B.Tech CSE, IIITDM Jabalpur",
-      detail: "8.2 / 10.0 CGPA. Coursework: DSA, Operating Systems, DBMS, Computer Networks, COA, Cryptography & Network Security, AI, Software Engineering.",
-      url: null,
+      detail:
+        "8.2 / 10.0 CGPA. Coursework: DSA, Operating Systems, DBMS, Computer Networks, COA, Cryptography & Network Security, AI, Software Engineering.",
+      caseStudySlug: null,
     },
   ],
 };
